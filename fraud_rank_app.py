@@ -77,13 +77,13 @@ with tab2:
 
   st.divider()
 
-  trans = pd.read_csv('/Users/adriankazi/Desktop/Projekty IT/Fraud Rank APP/1. Preprocessed datasets/transactions/transactions_small.csv')
+  trans = pd.read_csv('./Data/transactions_small.csv')
 
   # if small_dataset:
   #   trans = pd.read_csv('/Users/adriankazi/Desktop/Projekty IT/Fraud Rank APP/1. Preprocessed datasets/transactions/transactions_.csv')
 
   if full_dataset:
-    trans = pd.read_csv('/Users/adriankazi/Desktop/Projekty IT/Fraud Rank APP/1. Preprocessed datasets/transactions/transactions_.csv')
+    trans = pd.read_csv('./Data/transactions_.csv')
 
   # if own_dataset:
   #   trans = pd.read_csv(own_dataset)
@@ -305,6 +305,9 @@ with tab3:
         self.form_key = form_key
         self.var_prioritization_df = self.data_frame()
         self.sum_debits = sum_debits
+        self.var_rankVariable_value = "Choose an option"
+        self.var_accountId_value = "Choose an option"
+        self.submit = False
 
     def data_frame(self):
       df = self.df
@@ -341,8 +344,8 @@ with tab3:
         self.submit = st.form_submit_button("Submit")
 
         # Perform computations and display the result when the "Submit" button is clicked
-        if self.submit and self.var_rankVariable_value != "Choose an option" and self.var_accountId_value != "Choose an option":
-          self.var_historyPlot_plot = history_plot(df, time_interval_column, self.var_rankVariable_value, self.var_accountId_value)
+        if self.submit and self.var_rankVariable_value != "Choose an option" and self.var_accountId_value != "Choose an option": # here program not working
+          self.var_historyPlot_plot = history_plot(df, time_interval_column, self.var_rankVariable_value, self.var_accountId_value) 
           st.plotly_chart(self.var_historyPlot_plot)  # Display the plot using plotly_chart
         else:
           st.write('Select options and submit')
@@ -560,7 +563,7 @@ with tab3:
       # Create a button to trigger the plot execution
       tab_4_run = st.button("Run Credit Cards Variable Prioritization")
 
-      if tab_4_run:
+      if tab_4_run != None:
         cc_atm_variableSizePrioritization_instance = Variable_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_var_form_title")
         cc_atm_variableSizePrioritization_instance.plot()
 
@@ -572,7 +575,7 @@ with tab3:
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
-      if tab_5_run:
+      if tab_5_run != None:
         cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
         cc_atm_anomalySizePrioritization_instance.plot()
 
@@ -920,7 +923,7 @@ with tab3:
         
         tab_8_run = st.button("Run Money Mule Variable Prioritization")
 
-        if tab_8_run:
+        if tab_8_run != None:
           sameInOut = SameInOut(df, time_window = selected_time_window, amount_range = selected_amount)
           sameInOut_df = sameInOut.run()
 
@@ -937,7 +940,7 @@ with tab3:
 
         tab_9_run = st.button("Run Money Mule Anomaly Prioritization")
 
-        if tab_9_run:
+        if tab_9_run != None:
           sameInOut = SameInOut(df, time_window = selected_time_window, amount_range = selected_amount)
           sameInOut_df = sameInOut.run()
 
