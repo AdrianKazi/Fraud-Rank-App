@@ -684,34 +684,41 @@ with tab3:
       min_famMonths_value = 0
       max_famMonths_value = 12
 
+      if 'authorized_push_payments_clicked' not in st.session_state:
+        st.session_state.authorized_push_payments_clicked = False
+
+      def move_slider():
+        st.session_state.authorized_push_payments_clicked = False
+
+      def click_button():
+        st.session_state.authorized_push_payments_clicked = True
+
       # Use st.slider without the 'range' parameter to create the single-value slider
-      selected_famMonths = st.slider("Select the familiarization months amount value", min_famMonths_value, max_famMonths_value, min_famMonths_value)
+      selected_famMonths = st.slider("Select the familiarization months amount value", min_famMonths_value, max_famMonths_value, min_famMonths_value,on_change=move_slider)
 
       tab6, tab7 = st.tabs(["Variable Size Prioritization", 'Anomaly Size Prioritization'])
       
       with tab6:
-
-        """### Variable Size Prioritization"""
+        # """### Variable Size Prioritization"""
         st.markdown("Application returns table with sum_ATM and count_ATM variables, __click on specific column title to sort table by this column__.")
         
-
          #Create a button to trigger the plot execution
-        tab_6_run = st.button("Run APP Variable Prioritization")
-
-        if tab_6_run != None:
+        st.button("Run APP Variable Prioritization",on_click=click_button) # this giving true eve 
+        if st.session_state.authorized_push_payments_clicked:
           newRec = AuthorisedPushPayments(df, familiarization_months = selected_famMonths)
           newRec_df = newRec.run()
 
           cc_newRec_variableSizePrioritization_instance = Variable_size_prioritization(newRec_df, 'newRec', 'date', "cc_newRec_var_form_title")
           cc_newRec_variableSizePrioritization_instance.plot()
+         
 
       with tab7:
 
         """### Anomaly Size Prioritization"""
         st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of transactions to new recipients.")
-        tab_7_run = st.button("Run APP Anomaly Prioritization")
+        st.button("Run APP Anomaly Prioritization",on_click=click_button)
 
-        if tab_7_run != None:
+        if st.session_state.authorized_push_payments_clicked:
           newRec = AuthorisedPushPayments(df, familiarization_months = selected_famMonths)
           newRec_df = newRec.run()
 
@@ -889,13 +896,22 @@ with tab3:
 
             return self.final_df
 
+      if 'money_mule_clicked' not in st.session_state:
+        st.session_state.money_mule_clicked = False
+
+      def move_slider():
+        st.session_state.money_mule_clicked = False
+
+      def click_button():
+        st.session_state.money_mule_clicked = True
+
       #### Time window slider
       # Set the minimum and maximum values for the slider
       min_day_value = 1
       max_day_value = 30
 
       # Use st.slider without the 'range' parameter to create the single-value slider
-      selected_time_window = st.slider("Select a time window value", min_day_value, max_day_value, min_day_value)
+      selected_time_window = st.slider("Select a time window value", min_day_value, max_day_value, min_day_value,on_change=move_slider)
 
       #### Amount window slider
       # Use st.number_input to create an input field for floatss
@@ -904,7 +920,7 @@ with tab3:
       max_amount_value = 1000
 
       # Use st.slider without the 'range' parameter to create the single-value slider
-      selected_amount = st.slider("Select the amount window value", min_amount_value, max_amount_value, min_amount_value)
+      selected_amount = st.slider("Select the amount window value", min_amount_value, max_amount_value, min_amount_value,on_change=move_slider)
 
       #### DF
 
@@ -921,9 +937,9 @@ with tab3:
         """### Variable Size Prioritization"""
         st.markdown("Application returns table with sum_sameInOut and count_sameInOut variables, __click on specific column title to sort table by this column__.")
         
-        tab_8_run = st.button("Run Money Mule Variable Prioritization")
+        st.button("Run Money Mule Variable Prioritization",on_click=click_button)
 
-        if tab_8_run != None:
+        if st.session_state.money_mule_clicked:
           sameInOut = SameInOut(df, time_window = selected_time_window, amount_range = selected_amount)
           sameInOut_df = sameInOut.run()
 
@@ -938,9 +954,9 @@ with tab3:
         """### Anomaly Size Prioritization"""
         st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of sameInOut.")
 
-        tab_9_run = st.button("Run Money Mule Anomaly Prioritization")
+        st.button("Run Money Mule Anomaly Prioritization",on_click=click_button)
 
-        if tab_9_run != None:
+        if st.session_state.money_mule_clicked:
           sameInOut = SameInOut(df, time_window = selected_time_window, amount_range = selected_amount)
           sameInOut_df = sameInOut.run()
 
