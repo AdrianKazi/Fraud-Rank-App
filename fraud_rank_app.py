@@ -4,7 +4,8 @@ import pandas as pd
 import numpy as np
 from sklearn import preprocessing
 from datetime import datetime
-from fbprophet import Prophet
+from prophet import Prophet
+# from fbprophet import Prophet
 from datetime import datetime
 import plotly.express as px
 
