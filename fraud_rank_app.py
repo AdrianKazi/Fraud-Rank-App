@@ -1,7 +1,14 @@
 # -*- coding: utf-8 -*-
 import streamlit as st
+import pandas as pd
+import numpy as np
+from sklearn import preprocessing
+from datetime import datetime
+from fbprophet import Prophet
+from datetime import datetime
+import plotly.express as px
 
-st. set_page_config(layout="wide")
+st.set_page_config(layout="wide")
 
 def center_data_frame(df):
     # Center align the data frame using custom CSS
@@ -64,11 +71,6 @@ with tab2:
   st.markdown('Full Berka Dataset (over 1M transactions it might take up to 10 m to process each rule to) - longer processing, and more realistic dataset')
   # st.markdown('Your Own Dataset - if you wish to pick your own transactions dataset please contact me via mail ad94kaz@gmail.com')
 
-  import pandas as pd
-  import numpy as np
-  from sklearn import preprocessing
-  from datetime import datetime
-
   st.divider()
 
   small_dataset = st.button('Small Dataset')
@@ -127,10 +129,6 @@ with tab3:
   #######################################################################################################
 
   """# Fraud Detection"""
-
-  from prophet import Prophet
-  from datetime import datetime
-  import plotly.express as px
 
   class AnomalyRanker:
     # """
@@ -589,7 +587,6 @@ with tab3:
 
       """## Authorized Push Payments """
       st.markdown("In this scam victim who is bank's client thinks that he sends money to legit organisation, e.g. Police Department, while in fact money have been sent to fraudster. That's why in this fraud the heuristic is newRec which is count or sum of transactions sent to new recipients of specific customer. Define how long should take familiarization, so amount of months in which recipients won't be counted as new ones.")
-
 
       class AuthorisedPushPayments:
         def __init__(self, df, familiarization_months = 1):
