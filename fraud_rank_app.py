@@ -566,7 +566,7 @@ with tab3:
 
     # """ Naming convention for variables: fraudType_method_rank_objectName_objectType"""
     ################################################################################################################################
-    tab4, tab5 = st.tabs(["Anomalry Size Prioritization", 'Variable Size Prioritization'])
+    tab4, tab5 = st.tabs(["Anomaly Size Prioritization", 'Variable Size Prioritization'])
 
     #############################################################################################################################
     with tab4:
@@ -608,7 +608,14 @@ with tab3:
       #######################################################################################################
 
       """## Authorized Push Payments """
-      st.markdown("In this scam victim who is bank's client thinks that he sends money to legit organisation, e.g. Police Department, while in fact money have been sent to fraudster. That's why in this fraud the heuristic is newRec which is count or sum of transactions sent to new recipients of specific customer. Define how long should take familiarization, so amount of months in which recipients won't be counted as new ones.")
+      st.markdown("In this scam, the victim who is bank's client thinks that he has sent money to legit organisation, e.g. Police Department, while in fact money have been sent to fraudster. 
+                   That's why in this fraud the heuristic is newRec which is count or sum of transactions sent to new recipients of specific customer.""")
+      st.markdown("Before you go define how long should take familiarization, so amount of months in which recipients won't be counted as new ones. 
+                   It's good practice to set familiarization months higher than 0, otherwise all bank's customers in their first month will 
+                   have newRec value same as value of all recipients of transactions. Keep in mind that the higher value of familiarization 
+                   months you set the smaller newRec value will be. Let's say that familiarization months is 3. That would mean all recipients of 
+                   transactions from first 3 months for all account_id's will be automatically marked as familiar and won't count as new recipient (newRec) 
+                   in the future")
 
       class AuthorisedPushPayments:
         def __init__(self, df, familiarization_months = 1):
