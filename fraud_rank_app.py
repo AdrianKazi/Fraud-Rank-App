@@ -174,7 +174,7 @@ with tab2:
   # if full_dataset:
   #   trans = pd.read_csv('./Data/transactions_.csv')
 
-  if own_dataset:
+  # if own_dataset:
   # #   trans = pd.read_csv(own_dataset)
 
   # Display radio button for dataset selection
