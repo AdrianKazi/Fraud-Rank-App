@@ -110,8 +110,8 @@ with tab2:
   # nan_values_df['% of NaN values'] = nan_values_df['% of NaN values'].apply(lambda x: round(x * 100,3))
   # nan_values_df
 
-  df_info = pd.DataFrame(df.info())
-  st.dataframe(df_info)
+  # df_info = pd.DataFrame(df.info())
+  # st.dataframe(df_info)
 
   def encode_month_id(trans_df):
     # Label encodes month_id based on all dates available within the transaction dataset
