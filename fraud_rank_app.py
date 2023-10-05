@@ -42,7 +42,7 @@ with tab1:
   **Anomaly Size Prioritization**
 
   Let's say that one customer have 2 up to 4 ATM withdrawals each month. One month he had 9 ATM withdrawal. That is an anomaly, the bigger anomaly the higher rank.
-  -\nline
+  <hr>
   **Variable Size Prioritization**
 
   User has also possibility of defining each fraud detection heuristic not by anomaly but by examined feature. In above example those features would be ATM withdrawal count or ATM withdrawal sum. So e.g. the bigger ATM withdrawal count the higher rank. The choice which ranking or mix of them should be used belongs to user.
