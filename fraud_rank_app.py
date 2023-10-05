@@ -597,6 +597,7 @@ with tab3:
 
     """## Credit Cards"""
 
+    """### Heuristic"""
     st.markdown("""In Credit Cards fraud we're trying to find anomalies in ATM withdrawals. 
                The assumption is that each customer have similar ATM withdrawals' count and sum throughout the month. 
                For most people it's usual to withradw similar amount similar times over one month.
@@ -605,11 +606,16 @@ with tab3:
                periods for each customer separately. High anomaly in ATM withdrawals can 
                indicate about Credit Card credential theft, since it doesn't fit to behavioral 
                model of certain client.""")
-    st.markdown("""Model takes each account_id and quantify distribution of customer's ATM withdrawals in terms of count and sum over the month.
-               For Anomaly Size Prioritization model looks for anomalies in either count or sum, for Variable Size Prioritization it simply
-               show the plot of sum or count of ATM withdrawals.""")
-    
 
+    """### Variables"""
+    st.markdown("""Model takes each account_id and quantify distribution of customer's ATM withdrawals in terms of count and sum over the month (atm_count and atm_sum).
+               If a customer has atm_count = 5, that means in one month he withdrew cash 5 times from ATM. For Anomaly Size Prioritization model 
+               looks for anomalies in either count or sum, for Variable Size Prioritization it simply
+               show the plot of sum or count of ATM withdrawals.""")
+
+    # Sliders
+    # None
+    
     import pandas as pd
 
     def ATM(df: pd.DataFrame) -> pd.DataFrame:
@@ -676,8 +682,15 @@ with tab3:
       #######################################################################################################
 
       """## Authorized Push Payments """
+      """### Heuristic"""
       st.markdown("""In this scam, the victim who is bank's client thinks that he has sent money to legit organisation, e.g. Police Department, while in fact money have been sent to fraudster. 
-                   That's why in this fraud the heuristic is newRec which is count or sum of transactions sent to new recipients of specific customer.""")
+                  Customer is here a victim and was most likely manipulated by fraudsters who impersonate someone. It's important here to find any potential anomalies in transactions sent to new recipients.
+                  AML agent should take into account count as well as sum of transactions sent to never seen before recipients""")
+
+      """### Variables"""
+      st.markdown("""We're using here 2 variables newRec_count and newRec_sum which are count and sum of transactions sent to new recipients by one account_id within period of one month.""")
+      
+      """### Hyperparameters"""
       st.markdown("""Before you go define how long should take familiarization, so amount of months in which recipients won't be counted as new ones. 
                    It's good practice to set familiarization months higher than 0, otherwise all bank's customers in their first month will 
                    have newRec value same as value of all recipients of transactions in that month. Keep in mind that the higher value of familiarization 
@@ -828,7 +841,29 @@ with tab3:
 
       ### sameInOut Function
 
-      st.markdown("""Be aware that Money Mule fraud is a bit different from others. Other heuristics assume that bank's client is a victim of a fraud
+      """### Heuristic"""
+      st.markdown("""In Money Mule fraud we're looking for activity of customer that shows he's sort of intermediary of transactions, thus we've decided to look for
+                     pairs of transactions where one is incoming and second one is outgoing, which in the same time are of the same amount or similar. If a customer receives $200
+                     and within short time transfers this 200$ to other recipient we count this as 1 pair. The more pairs, the more suspicious behavior.""")
+
+      """### Variables"""
+      st.markdown("""In this heuristic we use 2 variables sameInOut_count and sameInOut_sum which are count and sum of pairs of incoming and outgoing transactions of one account_id within given scope of time and amount difference.
+
+
+      """### Sliders"""
+      st.markdown("""Well, similar amount or short time of transfer is not too precise, isn't it? That's why you can adjust those two parameters in sliders below. Let's take a closer
+                     look at them. 
+                     
+                     Time window value is just a window in which customer needs to receive and then transfer money out to consider it as a hit. If a window value is 5, that means
+                     e.g. sameInOut will consider two transactions as a hit if one was incoming, second one was outgoing and both operations were made in scope of 5 days. Be aware that making window value shorter
+                     you're limiting range of hits, what may end up with no hits at all. In contrary, selecting to wide window value can return hits for every customer. It's recommended to selec window value from 1 up to 5 days.
+
+                     Amount window value is responsible for how incoming and outgoing transactions should be similar to be considered as a hit. If an amount window value is $100 that means $900 incoming transaction and
+                     $970 outgoing transaction will be considered as a hit, of course if both operations were made in scope given by Time window value.
+                     """)
+
+       """### Note"""
+       st.markdown("""Be aware that Money Mule fraud is a bit different from others. Other heuristics assume that bank's client is a victim of a fraud
                      and is not a fraudster himself. Here owner of the account is used as with or without his awareness of being a part of a fraud. 
                      From legal perspective in both cases owner of the account is guilty. From fraud detection perspective we need to change our way of thinking.
                      If the customer can actively participate in the fraud, that means he can control flow of the funds and make bank not aware of fraudulent activity.
