@@ -614,7 +614,7 @@ with tab3:
 
     #############################################################################################################################
     with tab4:
-      """### Anomaly Size Prioritization"""
+      f"""### Anomaly Size Prioritization {info_button()}"""
 
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
