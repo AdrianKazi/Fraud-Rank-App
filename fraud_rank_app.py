@@ -24,10 +24,11 @@ def center_data_frame(df):
     st.markdown(centered_css, unsafe_allow_html=True)
     st.dataframe(df)
 
-def info_button(text, info_text):
-    # Initialize a state variable to keep track of the button click count
-    button_click_count = st.session_state.get(text, 0)
 
+
+import streamlit as st
+
+def info_button(text):
     button_style = """
         <style>
             .info-button {
@@ -52,21 +53,18 @@ def info_button(text, info_text):
     """
     st.markdown(button_style, unsafe_allow_html=True)
 
-    # Update the button click count when the button is clicked
-    button_clicked = st.button(f'{text}', key=text)
-    if button_clicked:
-        button_click_count += 1
-        st.session_state[text] = button_click_count
+    button = st.button('{text}', key=text)
+    if button:
+        st.info(
+             st.markdown("""Hit Run button and remember to click on column title by which you want to sort the table. 
+                     That's how you will know which account_id has highest value of given variable. 
+                     It's suggested to sort by sum_ATM_anomaly_score or count_ATM_anomaly_score columns and see which account_id has highest anomaly score. 
+                     Then in drop down lists simply select given variable and account_id to see the anomlay plot.""")
 
-        # Toggle the visibility of the information based on the click count
-        if button_click_count % 2 == 1:
-            st.info(info_text)
-        else:
-            st.empty()  # Clear the info display on even clicks
-
-# # Usage
-# info_button("ℹ️ Info Button", "This is additional information that is displayed when the user hovers over the info button.")
-
+             st.markdown("""sum_ATM_anomaly and count_ATM_anomaly columns returns binary value 1 if a transaction was an anomaly for given account_id and 0 if not. 
+                     st.markdown("""sum_ATM_anomaly and count_ATM_anomaly columns returns binary value 1 if a transaction was an anomaly for given account_id and 0 if not. 
+                     Therefore each rown in Anomaly Prioritization table will have positive value either in sum anomaly or count anomaly column.""")
+        )
 
 # st.tabs(["What is Fraud Rank", "Input Transactions Data","Fraud Detection"])
 # "Credit Cards Credentials Theft", "Authorized Push Payments", 'Money Mule Fraud'
@@ -619,7 +617,7 @@ with tab3:
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
-      info_button("ℹ️ Info Button", "This is additional information that is displayed when the user hovers over the info button.")
+      info_button("ℹ️")
 
       if tab_5_run != None:
         cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
