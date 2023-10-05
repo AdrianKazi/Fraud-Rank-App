@@ -583,12 +583,12 @@ with tab3:
          st.markdown("""sum_ATM_anomaly and count_ATM_anomaly columns returns binary value 1 if a transaction was an anomaly for given account_id and 0 if not. 
                      Therefore each rown in Anomaly Prioritization table will have positive value either in sum anomaly or count anomaly column.""")
                      
-      info_button("ℹ️")
+     info_button("ℹ️")
      
-      # Create a button to trigger the plot execution
-      tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
+     # Create a button to trigger the plot execution
+     tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
-      if tab_5_run != None:
+     if tab_5_run != None:
         cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
         cc_atm_anomalySizePrioritization_instance.plot()
 
