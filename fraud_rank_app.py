@@ -613,7 +613,7 @@ with tab3:
                looks for anomalies in either count or sum, for Variable Size Prioritization it simply
                show the plot of sum or count of ATM withdrawals.""")
 
-    # Sliders
+    # Hyperparameters
     # None
     
     import pandas as pd
@@ -850,7 +850,7 @@ with tab3:
       st.markdown("""In this heuristic we use 2 variables sameInOut_count and sameInOut_sum which are count and sum of pairs of incoming and outgoing transactions of one account_id within given scope of time and amount difference.""")
 
 
-      """### Sliders"""
+      """### Hyperparameters"""
       st.markdown("""Well, similar amount or short time of transfer is not too precise, isn't it? That's why you can adjust those two parameters in sliders below. Let's take a closer
                      look at them.""")
                      
