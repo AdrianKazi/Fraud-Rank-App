@@ -340,14 +340,14 @@ with tab3:
           
         # Create dropdown list
         if sum_debits:
-          self.var_rankVariable_value = st.selectbox("Select variable:", ("Choose an option","sum_debits_{}".format(heuristic), "sum_credits_{}".format(heuristic), "count_{}".format(heuristic)))
+          self.var_rankVariable_value = st.selectbox("Variable:", ("Select variable","sum_debits_{}".format(heuristic), "sum_credits_{}".format(heuristic), "count_{}".format(heuristic)))
         else:
-          self.var_rankVariable_value = st.selectbox("Select variable:", ("Choose an option","sum_{}".format(heuristic), "count_{}".format(heuristic)))
+          self.var_rankVariable_value = st.selectbox("Variable:", ("Select variable","sum_{}".format(heuristic), "count_{}".format(heuristic)))
 
         # Create a number input field
         self.var_accountId_list = sorted(var_prioritization_df['account_id'].unique())
-        self.var_accountId_list.insert(0,'Choose an option')
-        self.var_accountId_value = st.selectbox("Select account_id:", self.var_accountId_list)
+        self.var_accountId_list.insert(0,'Select account_id')
+        self.var_accountId_value = st.selectbox("Account ID", self.var_accountId_list)
 
         # Freeze the program until the "Submit" button is clicked and a valid option is selected
         self.submit = st.form_submit_button("Submit")
@@ -479,15 +479,15 @@ with tab3:
       with st.form(form_key):
         
         if sum_debits:
-          anom_rankVariable_value = st.selectbox("Select an option:", ("Choose an option","sum_debits_{}".format(heuristic), 'sum_credits_{}'.format(heuristic),"count_{}".format(heuristic)))
+          anom_rankVariable_value = st.selectbox("Variable:", ("Select variable","sum_debits_{}".format(heuristic), 'sum_credits_{}'.format(heuristic),"count_{}".format(heuristic)))
         else:
           # Create dropdown list
-          anom_rankVariable_value = st.selectbox("Select an option:", ("Choose an option","sum_{}".format(heuristic), "count_{}".format(heuristic)))
+          anom_rankVariable_value = st.selectbox("Variable:", ("Select variable","sum_{}".format(heuristic), "count_{}".format(heuristic)))
 
         # Create a number input field
         anom_accountId_list = sorted(anom_prioritization_df['account_id'].unique())
-        anom_accountId_list.insert(0,'Choose an option')
-        anom_accountId_value = st.selectbox("Select an option:", anom_accountId_list)
+        anom_accountId_list.insert(0,'Select account_id')
+        anom_accountId_value = st.selectbox("Account ID:", anom_accountId_list)
 
         # Freeze the program until the "Submit" button is clicked and a valid option is selected
         anom_submitButton_component = st.form_submit_button("Submit")
