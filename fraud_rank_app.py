@@ -148,9 +148,9 @@ with tab1:
   **Creators**
   
   * Adrian Kazi, data science, ETL pipeline, model adjustments, ad94kaz@gmail.com
-  * Patryk Kosik, back-end development and streamlit adjustments
+  * Patryk Kurek, back-end development and streamlit adjustments
   * Agnieszka Michalik, business analyst
-  * Jakub Bandura, AML specialist"""
+  * Jakub Bandura, AML investigator"""
   )
 
 with tab2:
