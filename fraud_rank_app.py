@@ -573,7 +573,11 @@ with tab3:
     with tab4:
 
       """### Anomaly Size Prioritization"""
-      st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of ATM withdrawals.")
+      st.markdown("""Hit Run button and remember to click on column title by which you want to sort the table. 
+                     That's how you will know which account_id has highest value of given variable. 
+                     It's suggested to sort by sum_ATM_anomaly_score or count_ATM_anomaly_score columns and see which account_id has highest anomaly score. 
+                     Then in drop down lists simply select given variable and account_id to see the anomlay plot.""")
+                     
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
