@@ -162,20 +162,43 @@ with tab2:
 
   st.divider()
 
-  small_dataset = st.button('Small Dataset')
-  full_dataset = st.button ('Full Dataset') 
-  # own_dataset = uploaded_file = st.file_uploader("Use Own Dataset (CSV)", type=["csv"])
+  # small_dataset = st.button('Small Dataset')
+  # full_dataset = st.button ('Full Dataset') 
+  # # own_dataset = uploaded_file = st.file_uploader("Use Own Dataset (CSV)", type=["csv"])
 
-  trans = pd.read_csv('./Data/transactions_small.csv')
+  # trans = pd.read_csv('./Data/transactions_small.csv')
 
-  # if small_dataset:
-  #   trans = pd.read_csv('/Users/adriankazi/Desktop/Projekty IT/Fraud Rank APP/1. Preprocessed datasets/transactions/transactions_.csv')
+  # # if small_dataset:
+  # #   trans = pd.read_csv('/Users/adriankazi/Desktop/Projekty IT/Fraud Rank APP/1. Preprocessed datasets/transactions/transactions_.csv')
 
-  if full_dataset:
-    trans = pd.read_csv('./Data/transactions_.csv')
+  # if full_dataset:
+  #   trans = pd.read_csv('./Data/transactions_.csv')
 
-  # if own_dataset:
-  #   trans = pd.read_csv(own_dataset)
+  if own_dataset:
+  # #   trans = pd.read_csv(own_dataset)
+
+  # Display radio button for dataset selection
+  dataset_choice = st.radio("Select Dataset:", ("Small Dataset", "Full Dataset"))
+
+  # Add a placeholder for the selected dataset
+  selected_dataset = None
+
+  # Define a function to handle the dataset selection and loading
+  def load_dataset():
+        if dataset_choice == "Small Dataset":
+            return pd.read_csv('./Data/transactions_small.csv')
+        elif dataset_choice == "Full Dataset":
+            return pd.read_csv('./Data/transactions_.csv')
+        else:
+            return None
+
+  # Display the submit button
+  if st.button("Submit"):
+    trans = load_dataset()
+
+  # Use the selected dataset
+  if trans is None:
+        st.markdown("Select and submit one dataset")
 
   # st.markdown("Some quick data exploratory analysis. You can find here how many rows have empty values or what data types each column includes.")
 
