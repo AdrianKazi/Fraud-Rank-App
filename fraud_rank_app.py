@@ -24,9 +24,10 @@ def center_data_frame(df):
     st.markdown(centered_css, unsafe_allow_html=True)
     st.dataframe(df)
 
-import streamlit as st
-
 def info_button(text, info_text):
+    # Initialize a state variable to keep track of the button click count
+    button_click_count = st.session_state.get(text, 0)
+
     button_style = """
         <style>
             .info-button {
@@ -51,9 +52,17 @@ def info_button(text, info_text):
     """
     st.markdown(button_style, unsafe_allow_html=True)
 
-    button = st.button(f'{text}', key=text)
-    if button:
-        st.info(info_text)
+    # Update the button click count when the button is clicked
+    button_clicked = st.button(f'{text}', key=text)
+    if button_clicked:
+        button_click_count += 1
+        st.session_state[text] = button_click_count
+
+        # Toggle the visibility of the information based on the click count
+        if button_click_count % 2 == 1:
+            st.info(info_text)
+        else:
+            st.empty()  # Clear the info display on even clicks
 
 # # Usage
 # info_button("ℹ️ Info Button", "This is additional information that is displayed when the user hovers over the info button.")
