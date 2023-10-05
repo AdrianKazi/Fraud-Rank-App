@@ -191,7 +191,9 @@ with tab2:
             return pd.read_csv('./Data/transactions_.csv')
         else:
             return None
-
+            
+  trans = None
+    
   # Display the submit button
   if st.button("Submit"):
     trans = load_dataset()
