@@ -24,11 +24,43 @@ def center_data_frame(df):
     st.markdown(centered_css, unsafe_allow_html=True)
     st.dataframe(df)
 
+def info_button_var(key):
+    button_style = """
+        <style>
+            .info-button {
+                background-color: #3498db;
+                color: #ffffff;
+                border: none;
+                padding: 5px 10px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                font-size: 14px;
+                margin: 4px 2px;
+                transition-duration: 0.4s;
+                cursor: pointer;
+                border-radius: 5px;
+            }
+            .info-button:hover {
+                background-color: #45a049;
+                color: white;
+            }
+        </style>
+    """
+    st.markdown(button_style, unsafe_allow_html=True)
 
+    button_clicked = st.button("ℹ️", key=key)
+    
+    if button_clicked:
+        st.info("""Hit Run button and remember to click on column title by which you want to sort the table. 
+                 That's how you will know which account_id has highest value of given variable. Then simply 
+                 select variable and account_id in dropdown lists to see the variable plot.""")
 
-import streamlit as st
+        close_button_clicked = st.button("❌")
+        if close_button_clicked:
+            st.empty()
 
-def info_button(key):
+def info_button_anom(key):
     button_style = """
         <style>
             .info-button {
@@ -615,7 +647,7 @@ with tab3:
     #############################################################################################################################
     with tab4:
       """### Anomaly Size Prioritization"""
-      info_button('key_1')
+      info_button_anom('key_1')
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
@@ -627,7 +659,7 @@ with tab3:
     with tab5:
 
       """### Variable Size Prioritization"""
-      st.markdown("In below table you can prioritize with regard to count_ATM or sum_ATM, whatever fit's you, then go and check the plot of given variable and account_id. Don't forget to prioritize table by clicking on column name to see account_id with highest variables values.")
+      info_button_var('key_4')
       # Create a button to trigger the plot execution
       tab_4_run = st.button("Run Credit Cards Variable Prioritization")
 
@@ -648,7 +680,7 @@ with tab3:
                    That's why in this fraud the heuristic is newRec which is count or sum of transactions sent to new recipients of specific customer.""")
       st.markdown("""Before you go define how long should take familiarization, so amount of months in which recipients won't be counted as new ones. 
                    It's good practice to set familiarization months higher than 0, otherwise all bank's customers in their first month will 
-                   have newRec value same as value of all recipients of transactions. Keep in mind that the higher value of familiarization 
+                   have newRec value same as value of all recipients of transactions in that month. Keep in mind that the higher value of familiarization 
                    months you set the smaller newRec value will be. Let's say that familiarization months is 3. That would mean all recipients of 
                    transactions from first 3 months for all account_id's will be automatically marked as familiar and won't count as new recipient (newRec) 
                    in the future""")
@@ -762,7 +794,7 @@ with tab3:
       #####################################################################################################
       with tab6:
         """### Anomaly Size Prioritization"""
-        info_button('key_2')
+        info_button_anom('key_2')
         st.button("Run APP Anomaly Prioritization",on_click=click_button)
 
         if st.session_state.authorized_push_payments_clicked:
@@ -774,8 +806,7 @@ with tab3:
        #####################################################################################################
       with tab7:
         """### Variable Size Prioritization"""
-        st.markdown("Application returns table with sum_ATM and count_ATM variables, __click on specific column title to sort table by this column__.")
-        
+        info_button_var('key_5')
          #Create a button to trigger the plot execution
         st.button("Run APP Variable Prioritization",on_click=click_button) # this giving true eve 
         if st.session_state.authorized_push_payments_clicked:
@@ -995,7 +1026,7 @@ with tab3:
       with tab8:
 
         """### Anomaly Size Prioritization"""
-        info_button('key_3')
+        info_button_anom('key_3')
         st.button("Run Money Mule Anomaly Prioritization",on_click=click_button)
 
         if st.session_state.money_mule_clicked:
@@ -1008,8 +1039,7 @@ with tab3:
       with tab9:
 
         """### Variable Size Prioritization"""
-        st.markdown("Application returns table with sum_sameInOut and count_sameInOut variables, __click on specific column title to sort table by this column__.")
-        
+        info_button_var('key_6')
         st.button("Run Money Mule Variable Prioritization",on_click=click_button)
 
         if st.session_state.money_mule_clicked:
