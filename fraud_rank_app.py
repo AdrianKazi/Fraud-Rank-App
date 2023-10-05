@@ -862,7 +862,7 @@ with tab3:
                      $970 outgoing transaction will be considered as a hit, of course if both operations were made in scope given by Time window value.
                      """)
 
-       """### Note"""
+      """### Note"""
       st.markdown("""Be aware that Money Mule fraud is a bit different from others. Other heuristics assume that bank's client is a victim of a fraud
                      and is not a fraudster himself. Here owner of the account is used as with or without his awareness of being a part of a fraud. 
                      From legal perspective in both cases owner of the account is guilty. From fraud detection perspective we need to change our way of thinking.
