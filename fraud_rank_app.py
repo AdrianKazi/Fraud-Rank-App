@@ -103,12 +103,12 @@ with tab2:
   # if own_dataset:
   #   trans = pd.read_csv(own_dataset)
 
-  st.markdown("Some quick data exploratory analysis. You can find here how many rows have empty values or what data types each column includes.")
+  # st.markdown("Some quick data exploratory analysis. You can find here how many rows have empty values or what data types each column includes.")
 
-  df = trans.copy()
-  nan_values_df = pd.DataFrame(columns = ['% of NaN values'],data = df.isna().sum()/len(df))
-  nan_values_df['% of NaN values'] = nan_values_df['% of NaN values'].apply(lambda x: round(x * 100,3))
-  nan_values_df
+  # df = trans.copy()
+  # nan_values_df = pd.DataFrame(columns = ['% of NaN values'],data = df.isna().sum()/len(df))
+  # nan_values_df['% of NaN values'] = nan_values_df['% of NaN values'].apply(lambda x: round(x * 100,3))
+  # nan_values_df
 
   df_info = pd.DataFrame(df.info())
   st.dataframe(df_info)
