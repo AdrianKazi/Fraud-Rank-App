@@ -847,7 +847,7 @@ with tab3:
                      and within short time transfers this 200$ to other recipient we count this as 1 pair. The more pairs, the more suspicious behavior.""")
 
       """### Variables"""
-      st.markdown("""In this heuristic we use 2 variables sameInOut_count and sameInOut_sum which are count and sum of pairs of incoming and outgoing transactions of one account_id within given scope of time and amount difference.
+      st.markdown("""In this heuristic we use 2 variables sameInOut_count and sameInOut_sum which are count and sum of pairs of incoming and outgoing transactions of one account_id within given scope of time and amount difference.""")
 
 
       """### Sliders"""
