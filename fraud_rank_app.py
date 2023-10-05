@@ -195,6 +195,8 @@ with tab2:
   if st.button("Submit Dataset"):
     trans = load_dataset()
 
+  st.dataframe(trans)
+
   # st.markdown("Some quick data exploratory analysis. You can find here how many rows have empty values or what data types each column includes.")
 
   df = trans.copy()
