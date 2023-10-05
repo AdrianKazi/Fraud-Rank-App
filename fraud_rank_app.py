@@ -565,19 +565,8 @@ with tab3:
     ################################################################################################################################
     tab4, tab5 = st.tabs(["Variable Size Prioritization", 'Anomaly Size Prioritization'])
 
-    with tab4:
-
-      """### Variable Size Prioritization"""
-      st.markdown("Application returns table with sum_ATM and count_ATM variables, __click on specific column title to sort table by this column__.")
-      # Create a button to trigger the plot execution
-      tab_4_run = st.button("Run Credit Cards Variable Prioritization")
-
-      if tab_4_run != None:
-        cc_atm_variableSizePrioritization_instance = Variable_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_var_form_title")
-        cc_atm_variableSizePrioritization_instance.plot()
-
     #############################################################################################################################
-    with tab5:
+    with tab4:
 
       """### Anomaly Size Prioritization"""
       st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of ATM withdrawals.")
@@ -587,6 +576,18 @@ with tab3:
       if tab_5_run != None:
         cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
         cc_atm_anomalySizePrioritization_instance.plot()
+
+    #############################################################################################################################
+    with tab5:
+
+      """### Variable Size Prioritization"""
+      st.markdown("Application returns table with sum_ATM and count_ATM variables, __click on specific column title to sort table by this column__.")
+      # Create a button to trigger the plot execution
+      tab_4_run = st.button("Run Credit Cards Variable Prioritization")
+
+      if tab_4_run != None:
+        cc_atm_variableSizePrioritization_instance = Variable_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_var_form_title")
+        cc_atm_variableSizePrioritization_instance.plot()
 
   with st.expander("Authorized Push Payments"):
       #AUTHORIZED PUSH PAYMENTS
@@ -704,23 +705,9 @@ with tab3:
       # Use st.slider without the 'range' parameter to create the single-value slider
       selected_famMonths = st.slider("Select the familiarization months amount value", min_famMonths_value, max_famMonths_value, min_famMonths_value,on_change=move_slider)
 
-      tab6, tab7 = st.tabs(["Variable Size Prioritization", 'Anomaly Size Prioritization'])
-      
+      tab6, tab7 = st.tabs(["Anomaly Size Prioritization", 'Variable Size Prioritization'])
+      #####################################################################################################
       with tab6:
-        # """### Variable Size Prioritization"""
-        st.markdown("Application returns table with sum_ATM and count_ATM variables, __click on specific column title to sort table by this column__.")
-        
-         #Create a button to trigger the plot execution
-        st.button("Run APP Variable Prioritization",on_click=click_button) # this giving true eve 
-        if st.session_state.authorized_push_payments_clicked:
-          newRec = AuthorisedPushPayments(df, familiarization_months = selected_famMonths)
-          newRec_df = newRec.run()
-
-          cc_newRec_variableSizePrioritization_instance = Variable_size_prioritization(newRec_df, 'newRec', 'date', "cc_newRec_var_form_title")
-          cc_newRec_variableSizePrioritization_instance.plot()
-         
-
-      with tab7:
 
         """### Anomaly Size Prioritization"""
         st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of transactions to new recipients.")
@@ -732,6 +719,19 @@ with tab3:
 
           cc_newRec_anomalySizePrioritization_instance = Anomaly_size_prioritization(newRec_df, 'newRec', 'date', "cc_newRec_anom_form_title")
           cc_newRec_anomalySizePrioritization_instance.plot()
+       #####################################################################################################
+       with tab7:
+        # """### Variable Size Prioritization"""
+        st.markdown("Application returns table with sum_ATM and count_ATM variables, __click on specific column title to sort table by this column__.")
+        
+         #Create a button to trigger the plot execution
+        st.button("Run APP Variable Prioritization",on_click=click_button) # this giving true eve 
+        if st.session_state.authorized_push_payments_clicked:
+          newRec = AuthorisedPushPayments(df, familiarization_months = selected_famMonths)
+          newRec_df = newRec.run()
+
+          cc_newRec_variableSizePrioritization_instance = Variable_size_prioritization(newRec_df, 'newRec', 'date', "cc_newRec_var_form_title")
+          cc_newRec_variableSizePrioritization_instance.plot()
 
   with st.expander("Money Mule"):
       #MONEY MULE
@@ -938,9 +938,23 @@ with tab3:
       # """ Naming convention for variables: fraudType_method_rank_objectName_objectType"""
       ################################################################################################################################
 
-      tab8, tab9 = st.tabs(["Variable Size Prioritization", 'Anomaly Size Prioritization'])
+      tab8, tab9 = st.tabs(["Anomaly Size Prioritization", 'Variable Size Prioritization'])
 
       with tab8:
+
+        """### Anomaly Size Prioritization"""
+        st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of sameInOut.")
+
+        st.button("Run Money Mule Anomaly Prioritization",on_click=click_button)
+
+        if st.session_state.money_mule_clicked:
+          sameInOut = SameInOut(df, time_window = selected_time_window, amount_range = selected_amount)
+          sameInOut_df = sameInOut.run()
+
+          mm_sameInOut_anomalySizePrioritization_instance = Anomaly_size_prioritization(sameInOut_df, 'sameInOut', 'window_start_date', "mm_sameInOut_anom_form_title", sum_debits = True)
+          mm_sameInOut_anomalySizePrioritization_instance.plot()
+
+      with tab9:
 
         """### Variable Size Prioritization"""
         st.markdown("Application returns table with sum_sameInOut and count_sameInOut variables, __click on specific column title to sort table by this column__.")
@@ -956,17 +970,3 @@ with tab3:
 
         # """ Naming convention for variables: fraudType_method_rank_objectName_objectType"""
         #############################################################################################################################
-
-      with tab9:
-
-        """### Anomaly Size Prioritization"""
-        st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of sameInOut.")
-
-        st.button("Run Money Mule Anomaly Prioritization",on_click=click_button)
-
-        if st.session_state.money_mule_clicked:
-          sameInOut = SameInOut(df, time_window = selected_time_window, amount_range = selected_amount)
-          sameInOut_df = sameInOut.run()
-
-          mm_sameInOut_anomalySizePrioritization_instance = Anomaly_size_prioritization(sameInOut_df, 'sameInOut', 'window_start_date', "mm_sameInOut_anom_form_title", sum_debits = True)
-          mm_sameInOut_anomalySizePrioritization_instance.plot()
