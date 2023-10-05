@@ -28,7 +28,7 @@ def center_data_frame(df):
 
 import streamlit as st
 
-def info_button():
+def info_button(key):
     button_style = """
         <style>
             .info-button {
@@ -53,7 +53,7 @@ def info_button():
     """
     st.markdown(button_style, unsafe_allow_html=True)
 
-    button_clicked = st.button("ℹ️", key="text_info")
+    button_clicked = st.button("ℹ️", key=key)
     
     if button_clicked:
         st.info("""Hit Run button and remember to click on column title by which you want to sort the table. 
@@ -615,7 +615,7 @@ with tab3:
     #############################################################################################################################
     with tab4:
       """### Anomaly Size Prioritization"""
-      info_button()
+      info_button('key_1')
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
@@ -762,7 +762,7 @@ with tab3:
       #####################################################################################################
       with tab6:
         """### Anomaly Size Prioritization"""
-        info_button()
+        info_button('key_2')
         st.button("Run APP Anomaly Prioritization",on_click=click_button)
 
         if st.session_state.authorized_push_payments_clicked:
@@ -995,7 +995,7 @@ with tab3:
       with tab8:
 
         """### Anomaly Size Prioritization"""
-        info_button()
+        info_button('key_3')
         st.button("Run Money Mule Anomaly Prioritization",on_click=click_button)
 
         if st.session_state.money_mule_clicked:
