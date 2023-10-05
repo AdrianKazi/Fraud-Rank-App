@@ -180,7 +180,7 @@ with tab2:
   # Display radio button for dataset selection
   trans = pd.read_csv('./Data/transactions_small.csv')
     
-  dataset_choice = st.radio("Select Dataset:", ("Small Dataset", "Full Dataset"), default="Small Dataset")
+  dataset_choice = st.radio("Select Dataset:", ("Small Dataset", "Full Dataset"))
 
   # Define a function to handle the dataset selection and loading
   def load_dataset():
@@ -192,7 +192,7 @@ with tab2:
             return None
     
   # Display the submit button
-  if st.button("Submit"):
+  if st.button("Submit Dataset"):
     trans = load_dataset()
 
   # st.markdown("Some quick data exploratory analysis. You can find here how many rows have empty values or what data types each column includes.")
