@@ -53,16 +53,21 @@ def info_button(text):
     """
     st.markdown(button_style, unsafe_allow_html=True)
 
-    button = st.button('{text}', key=text)
-    if button:
+    button_clicked = st.button(text, key=text)
+    
+    if button_clicked:
         st.info("""Hit Run button and remember to click on column title by which you want to sort the table. 
                  That's how you will know which account_id has highest value of given variable. 
-                 It's suggested to sort by sum_variable_anomaly_score or count_[variable]_anomaly_score columns and see which account_id has highest anomaly score. 
+                 It's suggested to sort by sum_variable_anomaly_score or count_variable_anomaly_score columns and see which account_id has highest anomaly score. 
                  Then in drop down lists simply select given variable and account_id to see the anomlay plot.""")
     
-        st.info("""sum_[variable]_anomaly and count_[variable]_anomaly columns return binary value. 1 if a transaction was an anomaly for given account_id and 0 if not. 
+        st.info("""sum_variable_anomaly and count_variable_anomaly columns return binary value. 1 if a transaction was an anomaly for given account_id and 0 if not. 
                  Therefore each rown in Anomaly Prioritization table will have positive value either in sum anomaly or count anomaly column.""")
 
+        close_button_clicked = st.button("Close Info")
+        if close_button_clicked:
+            st.empty()
+            
 # st.tabs(["What is Fraud Rank", "Input Transactions Data","Fraud Detection"])
 # "Credit Cards Credentials Theft", "Authorized Push Payments", 'Money Mule Fraud'
 
