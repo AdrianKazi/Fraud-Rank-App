@@ -563,7 +563,7 @@ with tab3:
 
     # """ Naming convention for variables: fraudType_method_rank_objectName_objectType"""
     ################################################################################################################################
-    tab4, tab5 = st.tabs(["Variable Size Prioritization", 'Anomaly Size Prioritization'])
+    tab4, tab5 = st.tabs(["Anomalry Size Prioritization", 'Variable Size Prioritization'])
 
     #############################################################################################################################
     with tab4:
