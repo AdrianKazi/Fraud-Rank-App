@@ -90,8 +90,6 @@ with tab2:
   full_dataset = st.button ('Full Dataset') 
   # own_dataset = uploaded_file = st.file_uploader("Use Own Dataset (CSV)", type=["csv"])
 
-  st.divider()
-
   trans = pd.read_csv('./Data/transactions_small.csv')
 
   # if small_dataset:
