@@ -571,17 +571,39 @@ with tab3:
     #############################################################################################################################
     with tab4:
      """### Anomaly Size Prioritization"""
-     def info_button(text):
-        button_info = st.button(text)
-        if button_info:
-             st.markdown("""Hit Run button and remember to click on column title by which you want to sort the table. 
-                         That's how you will know which account_id has highest value of given variable. 
-                         It's suggested to sort by sum_ATM_anomaly_score or count_ATM_anomaly_score columns and see which account_id has highest anomaly score. 
-                         Then in drop down lists simply select given variable and account_id to see the anomlay plot.""")
-             st.markdown("""sum_ATM_anomaly and count_ATM_anomaly columns returns binary value 1 if a transaction was an anomaly for given account_id and 0 if not. 
-                         Therefore each rown in Anomaly Prioritization table will have positive value either in sum anomaly or count anomaly column.""")
-                     
-     info_button("ℹ️")
+
+    def info_button(text, info_text):
+        button_style = """
+            <style>
+                .info-button {
+                    background-color: #3498db;
+                    color: #ffffff;
+                    border: none;
+                    padding: 5px 10px;
+                    text-align: center;
+                    text-decoration: none;
+                    display: inline-block;
+                    font-size: 14px;
+                    margin: 4px 2px;
+                    transition-duration: 0.4s;
+                    cursor: pointer;
+                    border-radius: 5px;
+                }
+                .info-button:hover {
+                    background-color: #45a049;
+                    color: white;
+                }
+            </style>
+        """
+        st.markdown(button_style, unsafe_allow_html=True)
+    
+        button = st.button(f'<div class="info-button">{text}</div>', key=text)
+        if button:
+            st.info(info_text)
+    
+    # Usage
+    info_button("ℹ️ Info Button", "This is additional information that is displayed when the user hovers over the info button.")
+
      
      # Create a button to trigger the plot execution
      tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
