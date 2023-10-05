@@ -57,7 +57,7 @@ def info_button(text):
     if button:
         st.info("""Hit Run button and remember to click on column title by which you want to sort the table. 
                  That's how you will know which account_id has highest value of given variable. 
-                 It's suggested to sort by sum_[variable]_anomaly_score or count_[variable]_anomaly_score columns and see which account_id has highest anomaly score. 
+                 It's suggested to sort by sum_{variable}_anomaly_score or count_[variable]_anomaly_score columns and see which account_id has highest anomaly score. 
                  Then in drop down lists simply select given variable and account_id to see the anomlay plot.""")
     
         st.info("""sum_[variable]_anomaly and count_[variable]_anomaly columns return binary value. 1 if a transaction was an anomaly for given account_id and 0 if not. 
