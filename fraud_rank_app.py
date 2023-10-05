@@ -28,7 +28,7 @@ def center_data_frame(df):
 
 import streamlit as st
 
-def info_button(text):
+def info_button():
     button_style = """
         <style>
             .info-button {
@@ -53,7 +53,7 @@ def info_button(text):
     """
     st.markdown(button_style, unsafe_allow_html=True)
 
-    button_clicked = st.button(text, key=text)
+    button_clicked = st.button("ℹ️", key="text_info")
     
     if button_clicked:
         st.info("""Hit Run button and remember to click on column title by which you want to sort the table. 
@@ -64,7 +64,7 @@ def info_button(text):
         st.info("""sum_variable_anomaly and count_variable_anomaly columns return binary value. 1 if a transaction was an anomaly for given account_id and 0 if not. 
                  Therefore each rown in Anomaly Prioritization table will have positive value either in sum anomaly or count anomaly column.""")
 
-        close_button_clicked = st.button("Close Info")
+        close_button_clicked = st.button("❌")
         if close_button_clicked:
             st.empty()
             
@@ -619,7 +619,7 @@ with tab3:
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
-      info_button("ℹ️")
+      info_button()
 
       if tab_5_run != None:
         cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
