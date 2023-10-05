@@ -863,7 +863,7 @@ with tab3:
                      """)
 
        """### Note"""
-       st.markdown("""Be aware that Money Mule fraud is a bit different from others. Other heuristics assume that bank's client is a victim of a fraud
+      st.markdown("""Be aware that Money Mule fraud is a bit different from others. Other heuristics assume that bank's client is a victim of a fraud
                      and is not a fraudster himself. Here owner of the account is used as with or without his awareness of being a part of a fraud. 
                      From legal perspective in both cases owner of the account is guilty. From fraud detection perspective we need to change our way of thinking.
                      If the customer can actively participate in the fraud, that means he can control flow of the funds and make bank not aware of fraudulent activity.
