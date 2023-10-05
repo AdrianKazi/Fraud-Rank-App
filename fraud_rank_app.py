@@ -80,8 +80,8 @@ with tab2:
 
   st.markdown("""For Fraud Rank App exemplary data was used. Data comes from Berka Czech bank and are actual data of customers' transactions. For further processing you can use 2 types of datasets:""")
   
-  st.markdown('Small Berka Dataset (recommended for app presentation) - faster processing, and less realistic dataset')
-  st.markdown('Full Berka Dataset (over 1M transactions it might take up to 10 m to process each rule to) - longer processing, and more realistic dataset')
+  st.markdown('* Small Berka Dataset (recommended for app presentation) - faster processing, and less realistic dataset')
+  st.markdown('* Full Berka Dataset (over 1M transactions it might take up to 10 m to process each rule to) - longer processing, and more realistic dataset')
   # st.markdown('Your Own Dataset - if you wish to pick your own transactions dataset please contact me via mail ad94kaz@gmail.com')
 
   st.divider()
