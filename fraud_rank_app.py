@@ -57,11 +57,10 @@ def info_button(text):
     if button:
         st.info("""Hit Run button and remember to click on column title by which you want to sort the table. 
                  That's how you will know which account_id has highest value of given variable. 
-                 It's suggested to sort by sum_ATM_anomaly_score or count_ATM_anomaly_score columns and see which account_id has highest anomaly score. 
-                 Then in drop down lists simply select given variable and account_id to see the anomlay plot.
+                 It's suggested to sort by sum_[variable]_anomaly_score or count_[variable]_anomaly_score columns and see which account_id has highest anomaly score. 
+                 Then in drop down lists simply select given variable and account_id to see the anomlay plot.""")
     
-                 sum_ATM_anomaly and count_ATM_anomaly columns returns binary value 1 if a transaction was an anomaly for given account_id and 0 if not. 
-                 sum_ATM_anomaly and count_ATM_anomaly columns returns binary value 1 if a transaction was an anomaly for given account_id and 0 if not. 
+        st.info("""sum_[variable]_anomaly and count_[variable]_anomaly columns return binary value. 1 if a transaction was an anomaly for given account_id and 0 if not. 
                  Therefore each rown in Anomaly Prioritization table will have positive value either in sum anomaly or count anomaly column.""")
 
 # st.tabs(["What is Fraud Rank", "Input Transactions Data","Fraud Detection"])
