@@ -91,7 +91,7 @@ def info_button_anom(key):
         st.info("""Hit Run button and remember to click on column title by which you want to sort the table. 
                  That's how you will know which account_id has highest value of given variable. 
                  It's suggested to sort by sum_variable_anomaly_score or count_variable_anomaly_score columns and see which account_id has highest anomaly score. 
-                 Then in drop down lists simply select given variable and account_id to see the anomlay plot.""")
+                 Then in dropdown lists simply select given variable and account_id to see the anomlay plot.""")
     
         st.info("""sum_variable_anomaly and count_variable_anomaly columns return binary value. 1 if a transaction was an anomaly for given account_id and 0 if not. 
                  Therefore each rown in Anomaly Prioritization table will have positive value either in sum anomaly or count anomaly column.""")
@@ -139,7 +139,7 @@ with tab1:
   
   Remember to get acknowledged with heuristic specification and hit run, you will see table with sum and count columns. It's suggested to hit on count or sum columns name to sort table accordingly. 
   
-  Let's say you want to define who has the highest anomaly score of count_ATM. You'd go to Fraud Detection tab, extend Credit Cards Credential Theft field, Pick Anomaly Size Prioritization tab, hit Run Credit Cards Anomaly Prioritization. From now on you can see table, click on count_ATM_anomaly_score column and sort table accordingly to this column in descending order. See what account_id appears at the top and select this account_id in bottom drop down list, on top dropdown list pick count_ATM then click submit. You will see plot with count_ATM time series for selected account_id. You can repeat the process for every heuristic. 
+  Let's say you want to define who has the highest anomaly score of count_ATM. You'd go to Fraud Detection tab, extend Credit Cards Credential Theft field, Pick Anomaly Size Prioritization tab, hit Run Credit Cards Anomaly Prioritization. From now on you can see table, click on count_ATM_anomaly_score column and sort table accordingly to this column in descending order. See what account_id appears at the top and select this account_id in bottom dropdown list, on top dropdown list pick count_ATM then click submit. You will see plot with count_ATM time series for selected account_id. You can repeat the process for every heuristic. 
 
   **Note**
   
@@ -828,7 +828,13 @@ with tab3:
 
       ### sameInOut Function
 
-      st.markdown("Uwaga, to przestępstwo jest nieco odmienne od dwóch pozostałych. Dwa pozostałe przestępstwa nie zakładają złej woli właściciela konta bankowego. Właściciel konta, klient banku jest tam ofiarą oszustwa. W oszustwie typu Money Mule różnica polega na tym, że klient często jest wykorzystywany przez przestępców jako właśnie ten Money Mule oraz bierze udział w procederze w pełni świadomie lub \"w pół\" świadomie. \"W pół\" świadomie oznacza, że klient sam dokonuje przelewów na obce konta ale często myśli, że jest to zwykła praca bez umowy. Wówczas nie ma świadomości tego, że bierze udział w procederze Money Mule a jedynie wykonuje przelewy na zlecenie. Ta odmienna rola klienta banku jest powodem tego, że w priorytetyzacji anomalii musimy zakładać, że klient na samym początku umowy z bankiem był uczciwy i nie brał udziału w procederze. Jednak, jeżeli klient założył konto specjalnie do procederu Money Mule, wówczas anomalie nie zostaną wykryte, ponieważ wysoka wielkość zmiennej countSame będzie dla danego klienta normalnym stanem a nie anomalią. Dlatego też, w tym przypadku inwestygator powinien dodatkowo przeprowadzić priorytetyzacją wielkości bez względu na to czy przeprowadza priorytetyzację anomalii.")
+      st.markdown("""Be aware that Money Mule fraud is a bit different from others. Other heuristics assume that bank's client is a victim of a fraud
+                     and is not a fraudster himself. Here owner of the account is used as with or without his awareness of being a part of a fraud. 
+                     From legal perspective in both cases owner of the account is guilty. From fraud detection perspective we need to change our way of thinking.
+                     If the customer can actively participate in the fraud, that means he can control flow of the funds and make bank not aware of fraudulent activity.
+                     That's why here is recommended to not rely just on the anomaly detection. Customer could simply set up a new account for fraudulent activity which is 
+                     transfering money to legal recipients, by which makes source harder to track and money laundered. If so we won't be able to see an anomaly 
+                     because from the start bank's cusotmer had high sameInOut value. Here we need to track high values of sameInOut variable firstly.""")
 
       # import necessary libraries
       import pandas as pd
