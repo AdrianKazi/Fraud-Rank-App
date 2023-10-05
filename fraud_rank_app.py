@@ -614,12 +614,10 @@ with tab3:
 
     #############################################################################################################################
     with tab4:
-      f"""### Anomaly Size Prioritization {info_button()}"""
-
+      """### Anomaly Size Prioritization"""
+      info_button()
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
-
-      info_button()
 
       if tab_5_run != None:
         cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
@@ -764,7 +762,7 @@ with tab3:
       #####################################################################################################
       with tab6:
         """### Anomaly Size Prioritization"""
-        st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of transactions to new recipients.")
+        info_button()
         st.button("Run APP Anomaly Prioritization",on_click=click_button)
 
         if st.session_state.authorized_push_payments_clicked:
@@ -997,8 +995,7 @@ with tab3:
       with tab8:
 
         """### Anomaly Size Prioritization"""
-        st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of sameInOut.")
-
+        info_button()
         st.button("Run Money Mule Anomaly Prioritization",on_click=click_button)
 
         if st.session_state.money_mule_clicked:
