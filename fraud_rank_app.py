@@ -852,13 +852,13 @@ with tab3:
 
       """### Sliders"""
       st.markdown("""Well, similar amount or short time of transfer is not too precise, isn't it? That's why you can adjust those two parameters in sliders below. Let's take a closer
-                     look at them. 
+                     look at them.""")
                      
-                     Time window value is just a window in which customer needs to receive and then transfer money out to consider it as a hit. If a window value is 5, that means
+      st.markdown("""Time window value is just a window in which customer needs to receive and then transfer money out to consider it as a hit. If a window value is 5, that means
                      e.g. sameInOut will consider two transactions as a hit if one was incoming, second one was outgoing and both operations were made in scope of 5 days. Be aware that making window value shorter
-                     you're limiting range of hits, what may end up with no hits at all. In contrary, selecting to wide window value can return hits for every customer. It's recommended to selec window value from 1 up to 5 days.
+                     you're limiting range of hits, what may end up with no hits at all. In contrary, selecting to wide window value can return hits for every customer. It's recommended to selec window value from 1 up to 5 days.""")
 
-                     Amount window value is responsible for how incoming and outgoing transactions should be similar to be considered as a hit. If an amount window value is $100 that means $900 incoming transaction and
+      st.markdown("""Amount window value is responsible for how incoming and outgoing transactions should be similar to be considered as a hit. If an amount window value is $100 that means $900 incoming transaction and
                      $970 outgoing transaction will be considered as a hit, of course if both operations were made in scope given by Time window value.
                      """)
 
