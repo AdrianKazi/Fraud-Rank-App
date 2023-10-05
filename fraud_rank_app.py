@@ -708,7 +708,6 @@ with tab3:
       tab6, tab7 = st.tabs(["Anomaly Size Prioritization", 'Variable Size Prioritization'])
       #####################################################################################################
       with tab6:
-
         """### Anomaly Size Prioritization"""
         st.markdown("Function returns a table sorted in descending order of anomaly size of selected variable. Meaning for each client separately function calculated anomaly within either sum or count of transactions to new recipients.")
         st.button("Run APP Anomaly Prioritization",on_click=click_button)
@@ -720,8 +719,8 @@ with tab3:
           cc_newRec_anomalySizePrioritization_instance = Anomaly_size_prioritization(newRec_df, 'newRec', 'date', "cc_newRec_anom_form_title")
           cc_newRec_anomalySizePrioritization_instance.plot()
        #####################################################################################################
-       with tab7:
-        # """### Variable Size Prioritization"""
+      with tab7:
+        """### Variable Size Prioritization"""
         st.markdown("Application returns table with sum_ATM and count_ATM variables, __click on specific column title to sort table by this column__.")
         
          #Create a button to trigger the plot execution
