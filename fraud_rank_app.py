@@ -38,15 +38,15 @@ with tab1:
 
   st.write(
   """Fraud Rank is custom model that identifies transactions that are suspicious and rank them. The ranking is based on one of two fetures the anomaly size (Anomaly Size Prioritization) or variable size (Variable Size Prioritization).
-
+  st.divider()
   **Anomaly Size Prioritization**
 
   Let's say that one customer have 2 up to 4 ATM withdrawals each month. One month he had 9 ATM withdrawal. That is an anomaly, the bigger anomaly the higher rank.
-
+  st.divider()
   **Variable Size Prioritization**
 
   User has also possibility of defining each fraud detection heuristic not by anomaly but by examined feature. In above example those features would be ATM withdrawal count or ATM withdrawal sum. So e.g. the bigger ATM withdrawal count the higher rank. The choice which ranking or mix of them should be used belongs to user.
-
+  st.divider()
   **Fraud Types**
 
   At the moment Fraud Rank provides detection of 3 fraud types
@@ -54,7 +54,7 @@ with tab1:
   * Credit Cards Credential Theft
   * Authorized Push Payments
   * Money Mule Fraud
-
+  st.divider()
   **App Usage**
 
   At first pick dataset. Both datasets have same source, small dataset will process quickly but some of the plots may don't show up any datapoints, you can observe this especially in Anomaly Size Prioritization, that's simply due to the fact that there wasn't any anomaly detected within small dataset. However, small dataset is fast, you can use this one to quickly see how the app is working. For full scope you want to pick full dataset. Just keep in mind that this one will process much longer due to over 1M transactions. 
@@ -64,7 +64,7 @@ with tab1:
   Remember to get acknowledged with heuristic specification and hit run, you will see table with sum and count columns. It's suggested to hit on count or sum columns name to sort table accordingly. 
   
   Let's say you want to define who has the highest anomaly score of count_ATM. You'd go to Fraud Detection tab, extend Credit Cards Credential Theft field, Pick Anomaly Size Prioritization tab, hit Run Credit Cards Anomaly Prioritization. From now on you can see table, click on count_ATM_anomaly_score column and sort table accordingly to this column in descending order. See what account_id appears at the top and select this account_id in bottom drop down list, on top dropdown list pick count_ATM then click submit. You will see plot with count_ATM time series for selected account_id. You can repeat the process for every heuristic. 
-
+  st.divider()
   **Note**
   
   Fraud Rank is not a tool for defining customers that are frauds or were victims of fraud activities but it's a tool for prioritizng cases for AML agents' investigation and for banks trying to prevent fraud activity on the fly. Nowadays we experience more and more transactions each month, which makes impossible to verify all cases by human. We're also convinced that humans are crucial for detecting frauds, and can't be fully replaced by machines. However, machines are becoming more and more useful making AML agents' and banks' work easier, more efficient and faster."""
