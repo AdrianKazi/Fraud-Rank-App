@@ -143,7 +143,7 @@ with tab1:
 
   **Note**
   
-  Fraud Rank is not a tool for defining customers that are frauds or were victims of fraud activities but it's a tool for prioritizng cases for AML agents' investigation and for banks trying to prevent fraud activity on the fly. Nowadays we experience more and more transactions each month, which makes impossible to verify all cases by human. We're also convinced that humans are crucial for detecting frauds, and can't be fully replaced by machines. However, machines are becoming more and more useful making AML agents' and banks' work easier, more efficient and faster.
+  Fraud Rank is not a tool for defining customers that are frauds or were victims of fraud activities but it's a tool for prioritizng cases for AML agents' investigation and for banks trying to prevent fraud activity on the fly. Nowadays we experience more and more transactions each month, which makes impossible to verify all cases by human. We're also convinced that humans are crucial for detecting frauds, and can't be fully replaced by machines. However, machines are becoming more and more useful making AML agents' and banks' work easier, more efficient and faster."""
   )
 
 with tab2:
