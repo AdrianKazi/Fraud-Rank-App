@@ -105,7 +105,7 @@ with tab2:
 
   # st.markdown("Some quick data exploratory analysis. You can find here how many rows have empty values or what data types each column includes.")
 
-  # df = trans.copy()
+  df = trans.copy()
   # nan_values_df = pd.DataFrame(columns = ['% of NaN values'],data = df.isna().sum()/len(df))
   # nan_values_df['% of NaN values'] = nan_values_df['% of NaN values'].apply(lambda x: round(x * 100,3))
   # nan_values_df
