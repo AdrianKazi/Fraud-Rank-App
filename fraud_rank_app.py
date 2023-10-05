@@ -24,6 +24,41 @@ def center_data_frame(df):
     st.markdown(centered_css, unsafe_allow_html=True)
     st.dataframe(df)
 
+import streamlit as st
+
+def info_button(text, info_text):
+    button_style = """
+        <style>
+            .info-button {
+                background-color: #3498db;
+                color: #ffffff;
+                border: none;
+                padding: 5px 10px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                font-size: 14px;
+                margin: 4px 2px;
+                transition-duration: 0.4s;
+                cursor: pointer;
+                border-radius: 5px;
+            }
+            .info-button:hover {
+                background-color: #45a049;
+                color: white;
+            }
+        </style>
+    """
+    st.markdown(button_style, unsafe_allow_html=True)
+
+    button = st.button(f'<div class="info-button">{text}</div>', key=text)
+    if button:
+        st.info(info_text)
+
+# # Usage
+# info_button("ℹ️ Info Button", "This is additional information that is displayed when the user hovers over the info button.")
+
+
 # st.tabs(["What is Fraud Rank", "Input Transactions Data","Fraud Detection"])
 # "Credit Cards Credentials Theft", "Authorized Push Payments", 'Money Mule Fraud'
 
@@ -570,47 +605,16 @@ with tab3:
 
     #############################################################################################################################
     with tab4:
-     """### Anomaly Size Prioritization"""
+      """### Anomaly Size Prioritization"""
 
-        def info_button(text, info_text):
-            button_style = """
-                <style>
-                    .info-button {
-                        background-color: #3498db;
-                        color: #ffffff;
-                        border: none;
-                        padding: 5px 10px;
-                        text-align: center;
-                        text-decoration: none;
-                        display: inline-block;
-                        font-size: 14px;
-                        margin: 4px 2px;
-                        transition-duration: 0.4s;
-                        cursor: pointer;
-                        border-radius: 5px;
-                    }
-                    .info-button:hover {
-                        background-color: #45a049;
-                        color: white;
-                    }
-                </style>
-            """
-            st.markdown(button_style, unsafe_allow_html=True)
-        
-            button = st.button(f'<div class="info-button">{text}</div>', key=text)
-            if button:
-                st.info(info_text)
-        
-        # Usage
-        info_button("ℹ️ Info Button", "This is additional information that is displayed when the user hovers over the info button.")
+      # Create a button to trigger the plot execution
+      tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
-     
-        # Create a button to trigger the plot execution
-        tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
+      info_button("ℹ️ Info Button", "This is additional information that is displayed when the user hovers over the info button.")
 
-        if tab_5_run != None:
-            cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
-            cc_atm_anomalySizePrioritization_instance.plot()
+      if tab_5_run != None:
+        cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
+        cc_atm_anomalySizePrioritization_instance.plot()
 
     #############################################################################################################################
     with tab5:
