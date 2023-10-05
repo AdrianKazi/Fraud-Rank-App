@@ -529,9 +529,8 @@ with tab3:
                tries to identify anomalies in both count and sum of ATM withdrawals in monthly 
                periods for each customer separately. High anomaly in ATM withdrawals can 
                indicate about Credit Card credential theft, since it doesn't fit to behavioral 
-               model of certain client.
-               
-               Model takes each account_id and quantify distribution of customer's ATM withdrawals in terms of count and sum over the month.
+               model of certain client.""")
+    st.markdown("""Model takes each account_id and quantify distribution of customer's ATM withdrawals in terms of count and sum over the month.
                For Anomaly Size Prioritization model looks for anomalies in either count or sum, for Variable Size Prioritization it simply
                show the plot of sum or count of ATM withdrawals.""")
     
