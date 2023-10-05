@@ -328,7 +328,6 @@ with tab3:
       return var_prioritization_df
 
     def plot(self):
-      """Plot of certain customer shows distribution of selected variable."""
       df = self.df
       heuristic = self.heuristic
       time_interval_column = self.time_interval_column
@@ -577,6 +576,9 @@ with tab3:
                      That's how you will know which account_id has highest value of given variable. 
                      It's suggested to sort by sum_ATM_anomaly_score or count_ATM_anomaly_score columns and see which account_id has highest anomaly score. 
                      Then in drop down lists simply select given variable and account_id to see the anomlay plot.""")
+
+      st.markdown("""sum_ATM_anomaly and count_ATM_anomaly columns returns binary value 1 if a transaction was an anomaly for given account_id and 0 if not. 
+                     Therefore each rown in Anomaly Prioritization table will have positive value either in sum anomaly or count anomaly column.""")
                      
       # Create a button to trigger the plot execution
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
@@ -589,7 +591,7 @@ with tab3:
     with tab5:
 
       """### Variable Size Prioritization"""
-      st.markdown("Application returns table with sum_ATM and count_ATM variables, __click on specific column title to sort table by this column__.")
+      st.markdown("In below table you can prioritize with regard to count_ATM or sum_ATM, whatever fit's you, then go and check the plot of given variable and account_id. Don't forget to prioritize table by clicking on column name to see account_id with highest variables values.")
       # Create a button to trigger the plot execution
       tab_4_run = st.button("Run Credit Cards Variable Prioritization")
 
