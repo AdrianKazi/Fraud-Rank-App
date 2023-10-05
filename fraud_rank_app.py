@@ -51,7 +51,7 @@ def info_button(text, info_text):
     """
     st.markdown(button_style, unsafe_allow_html=True)
 
-    button = st.button(f'<div class="info-button">{text}</div>', key=text)
+    button = st.button(f'{text}', key=text)
     if button:
         st.info(info_text)
 
