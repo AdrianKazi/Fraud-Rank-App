@@ -340,14 +340,14 @@ with tab3:
           
         # Create dropdown list
         if sum_debits:
-          self.var_rankVariable_value = st.selectbox("Select an option:", ("Choose an option","sum_debits_{}".format(heuristic), "sum_credits_{}".format(heuristic), "count_{}".format(heuristic)))
+          self.var_rankVariable_value = st.selectbox("Select variable:", ("Choose an option","sum_debits_{}".format(heuristic), "sum_credits_{}".format(heuristic), "count_{}".format(heuristic)))
         else:
-          self.var_rankVariable_value = st.selectbox("Select an option:", ("Choose an option","sum_{}".format(heuristic), "count_{}".format(heuristic)))
+          self.var_rankVariable_value = st.selectbox("Select variable:", ("Choose an option","sum_{}".format(heuristic), "count_{}".format(heuristic)))
 
         # Create a number input field
         self.var_accountId_list = sorted(var_prioritization_df['account_id'].unique())
         self.var_accountId_list.insert(0,'Choose an option')
-        self.var_accountId_value = st.selectbox("Select an option:", self.var_accountId_list)
+        self.var_accountId_value = st.selectbox("Select account_id:", self.var_accountId_list)
 
         # Freeze the program until the "Submit" button is clicked and a valid option is selected
         self.submit = st.form_submit_button("Submit")
@@ -522,13 +522,18 @@ with tab3:
 
     """## Credit Cards"""
 
-    st.markdown("""In Credit Cards fraud we're trying to find anomalies in atm withdrawals. 
-               The assumption is that most of the clients have roughly similar ATM withdrawals 
-               in terms of count and sum. That's why below Credit Cards fraud detection function 
+    st.markdown("""In Credit Cards fraud we're trying to find anomalies in ATM withdrawals. 
+               The assumption is that each customer have similar ATM withdrawals' count and sum throughout the month. 
+               For most people it's usual to withradw similar amount similar times over one month.
+               That's why below Credit Cards fraud detection function 
                tries to identify anomalies in both count and sum of ATM withdrawals in monthly 
                periods for each customer separately. High anomaly in ATM withdrawals can 
                indicate about Credit Card credential theft, since it doesn't fit to behavioral 
-               model of certain client.""")
+               model of certain client.
+               
+               Model takes each account_id and quantify distribution of customer's ATM withdrawals in terms of count and sum over the month.
+               For Anomaly Size Prioritization model looks for anomalies in either count or sum, for Variable Size Prioritization it simply
+               show the plot of sum or count of ATM withdrawals.""")
     
 
     import pandas as pd
