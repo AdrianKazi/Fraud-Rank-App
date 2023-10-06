@@ -679,7 +679,7 @@ with tab3:
 
       if tab_5_run != None:
         cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
-        cc_atm_anomalySizePrioritization_instance.plot()
+        # cc_atm_anomalySizePrioritization_instance.plot()
 
     #############################################################################################################################
     with tab5:
