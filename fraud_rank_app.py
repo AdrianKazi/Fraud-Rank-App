@@ -678,9 +678,8 @@ with tab3:
       tab_5_run = st.button("Run Credit Cards Anomaly Prioritization")
 
       if tab_5_run != None:
-        pass
-        # cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
-        # cc_atm_anomalySizePrioritization_instance.plot()
+        cc_atm_anomalySizePrioritization_instance = Anomaly_size_prioritization(atm_df, 'ATM', 'date', "cc_atm_anom_form_title")
+        cc_atm_anomalySizePrioritization_instance.plot()
 
     #############################################################################################################################
     with tab5:
