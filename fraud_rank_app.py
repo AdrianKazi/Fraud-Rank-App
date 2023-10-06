@@ -520,7 +520,7 @@ with tab3:
 
         anom_prioritization_df = anom_prioritization_df.loc[(anom_prioritization_df['sum_debits_{}_anomaly'.format(heuristic)] == 1) | (anom_prioritization_df['sum_credits_{}_anomaly'.format(heuristic)] == 1) | (anom_prioritization_df['count_{}_anomaly'.format(heuristic)] == 1), :]
         anom_prioritization_df.reset_index(drop = True, inplace = True)
-
+        anom_prioritization_df.fillna(0, inplace = True)
         st.dataframe(anom_prioritization_df)
 
         return anom_prioritization_df
@@ -1043,7 +1043,7 @@ with tab3:
             # Add month_id
             final_df = pd.merge(final_df, df[['date','month_id']].drop_duplicates().reset_index(drop = True), left_on = 'window_start_date', right_on = 'date', how = 'left')
             final_df = final_df[['account_id', 'month_id','time_window_id','window_start_date','window_end_date','sum_credits_sameInOut','sum_debits_sameInOut','count_sameInOut','hit']]
-
+            final_df.fillna(0, inplace = True)
             self.final_df = final_df
 
             return self.final_df
