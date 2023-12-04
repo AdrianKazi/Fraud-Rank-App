@@ -110,19 +110,15 @@ tab1, tab2, tab3, tab4 = st.tabs(["What Is Fraud Rank?", "Input Data", "Fraud De
 with tab1:
   st.markdown("# Fraud Rank App")
 
-  st.markdown("""
-              <p style="text-align: justify;"> Fraud Rank is custom model that identifies transactions that are suspicious and rank them. 
-              The ranking is based on one of two fetures the anomaly size (Anomaly Size Prioritization) 
-              or variable size (Variable Size Prioritization).""", unsafe_allow_html=True)
+  st.markdown("""<p style="text-align: justify;">Fraud Rank is a custom model that identifies transactions that are suspicious and ranks them. The ranking is based on one of two features: the anomaly size (Anomaly Size Prioritization) or variable size (Variable Size Prioritization).""", unsafe_allow_html=True)
 
   st.markdown('### Anomaly Size Prioritization')
 
-  st.markdown("""
-              <p style="text-align: justify;">Let's say that one customer have 2 up to 4 ATM withdrawals each month. One month he had 9 ATM withdrawal. That is an anomaly, the bigger anomaly the higher rank.""", unsafe_allow_html=True)
+  st.markdown("""<p style="text-align: justify;">Let's say that one customer has 2 up to 4 ATM withdrawals each month. One month, he had 9 ATM withdrawals. That is an anomaly; the bigger the anomaly, the higher the rank.""", unsafe_allow_html=True)
 
   st.markdown("### Fraud Types")
 
-  st.markdown("At the moment Fraud Rank provides detection of 3 fraud types")
+  st.markdown("At the moment, Fraud Rank provides detection of 3 fraud types:")
 
   st.markdown("""
   * Credit Cards Credential Theft
@@ -131,13 +127,7 @@ with tab1:
 
   st.markdown("### Note")
   
-  st.markdown("""<p style="text-align: justify;"> Fraud Rank is not a tool for defining customers that are frauds or were
-               victims of fraud activities but it's a tool for prioritizng cases for AML agents' 
-              investigation and for banks trying to prevent fraud activity on the fly. 
-              Nowadays we experience more and more transactions each month, which makes
-              impossible to verify all cases by human. We're also convinced that humans are 
-              crucial for detecting frauds, and can't be fully replaced by machines. However, 
-              machines are becoming more and more useful making AML agents' and banks' work easier, more efficient and faster.</p>""", unsafe_allow_html=True)
+  st.markdown("""<p style="text-align: justify;">Fraud Rank is not a tool for defining customers that are frauds or were victims of fraud activities, but it's a tool for prioritizing cases for AML agents' investigation and for banks trying to prevent fraud activity on the fly. Nowadays, we experience more and more transactions each month, which makes it impossible to verify all cases by humans. We're also convinced that humans are crucial for detecting frauds and can't be fully replaced by machines. However, machines are becoming more and more useful, making AML agents' and banks' work easier, more efficient, and faster.</p>""", unsafe_allow_html=True)
 
   trans_df = pd.read_csv('./Data/transactions_small.csv')
 
@@ -148,7 +138,7 @@ with tab1:
 with tab2:
   st.markdown("# Input Data")
 
-  st.markdown("""For Fraud Rank App exemplary data was used. Data comes from Berka Czech bank and are actual data of customers' transactions. Within the app you can use this exemplary data, to use your own data contact with app owners.""")
+  st.markdown("""<p style="text-align: justify;">For the Fraud Rank App, exemplary data was used. The data comes from Berka Czech bank and consists of actual customer transaction data. Within the app, you can use this exemplary data. To use your own data, please contact the app owners.</p>""",unsafe_allow_html=True)
 
   data_button = st.button("Show Data")
 
@@ -161,20 +151,10 @@ with tab3:
     """## Credit Cards"""
 
     """### Heuristic"""
-    st.markdown("""<p style="text-align: justify;">In Credit Cards fraud we're trying to find anomalies in ATM withdrawals. 
-               The assumption is that each customer have similar ATM withdrawals' count and sum throughout the month. 
-               For most people it's usual to withradw similar amount similar times over one month.
-               That's why below Credit Cards fraud detection function 
-               tries to identify anomalies in both count and sum of ATM withdrawals in monthly 
-               periods for each customer separately. High anomaly in ATM withdrawals can 
-               indicate about Credit Card credential theft, since it doesn't fit to behavioral 
-               model of certain client.""", unsafe_allow_html=True)
+    st.markdown("""<p style="text-align: justify;">In Credit Card fraud, we're trying to find anomalies in ATM withdrawals. The assumption is that each customer has a similar ATM withdrawal count and sum throughout the month. For most people, it's usual to withdraw a similar amount a similar number of times over one month. That's why the Credit Card fraud detection function below tries to identify anomalies in both the count and sum of ATM withdrawals in monthly periods for each customer separately. A high anomaly in ATM withdrawals can indicate Credit Card credential theft since it doesn't fit the behavioral model of a certain client.""", unsafe_allow_html=True)
 
     """### Variables"""
-    st.markdown("""<p style="text-align: justify;"> Model takes each account_id and quantify distribution of customer's ATM withdrawals in terms of count and sum over the month (atm_count and atm_sum).
-               If a customer has atm_count = 5, that means in one month he withdrew cash 5 times from ATM. For Anomaly Size Prioritization model 
-               looks for anomalies in either count or sum, for Variable Size Prioritization it simply
-               show the plot of sum or count of ATM withdrawals.""", unsafe_allow_html=True)
+    st.markdown("""<p style="text-align: justify;">The model takes each account_id and quantifies the distribution of a customer's ATM withdrawals in terms of count and sum over the month (atm_count and atm_sum). If a customer has atm_count = 5, that means in one month he withdrew cash 5 times from the ATM. For Anomaly Size Prioritization, the model looks for anomalies in either count or sum. For Variable Size Prioritization, it simply shows the plot of the sum or count of ATM withdrawals.""", unsafe_allow_html=True)
     
     atm_df = ATM(trans_df)
 
@@ -192,7 +172,7 @@ with tab3:
                                            time_interval_column = 'date')
       placeholder.empty()
       st.dataframe(cc_atm_anomaly_df)
-      st.markdown('Click columns to sort by anomaly_score columns, then select desired account_id and variable to plot out customer\'s given variable history.')
+      st.markdown('Click columns to sort by anomaly_score, then select the desired account_id and variable to plot out the customer\'s given variable history.')
 
 
       plot(trans_df = trans_df, 
@@ -206,24 +186,16 @@ with tab3:
   with st.expander("Authorized Push Payments"):
       """## Authorized Push Payments """
       """### Heuristic"""
-      st.markdown("""<p style="text-align: justify;"> In this scam, the victim who is bank's client thinks that he has sent money to legit organisation, e.g. Police Department, while in fact money have been sent to fraudster. 
-                  Customer is here a victim and was most likely manipulated by fraudsters who impersonate someone. It's important here to find any potential anomalies in transactions sent to new recipients.
-                  AML agent should take into account count as well as sum of transactions sent to never seen before recipients""", unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">In this scam, the victim who is the bank's client thinks that he has sent money to a legitimate organization, e.g., the Police Department, while, in fact, money has been sent to a fraudster. The customer is here a victim and was most likely manipulated by fraudsters who impersonate someone. It's important here to find any potential anomalies in transactions sent to new recipients. An AML agent should take into account both the count and sum of transactions sent to never-seen-before recipients.""", unsafe_allow_html=True)
 
       """### Variables"""
-      st.markdown("""<p style="text-align: justify;"> We're using here 2 variables newRec_count and newRec_sum which 
-                  are count and sum of transactions sent to new recipients by one account_id within period of one month.""", unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">We're using here 2 variables, newRec_count and newRec_sum, which are the count and sum of transactions sent to new recipients by one account_id within a period of one month.</p>""", unsafe_allow_html=True)
       
       """### Hyperparameters"""
-      st.markdown("""<p style="text-align: justify;"> Before you go define how long should take familiarization, so amount of months in which recipients won't be counted as new ones. 
-                   It's good practice to set familiarization months higher than 0, otherwise all bank's customers in their first month will 
-                   have newRec value same as value of all recipients of transactions in that month. Keep in mind that the higher value of familiarization 
-                   months you set the smaller newRec value will be. Let's say that familiarization months is 3. That would mean all recipients of 
-                   transactions from first 3 months for all account_id's will be automatically marked as familiar and won't count as new recipient (newRec) 
-                   in the future""", unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">Before you go, define how long familiarization should take, so the number of months in which recipients won't be counted as new ones. It's good practice to set familiarization months higher than 0; otherwise, all bank's customers in their first month will have newRec value the same as the value of all recipients of transactions in that month. Keep in mind that the higher value of familiarization months you set, the smaller the newRec value will be. Let's say that familiarization months are 3. That would mean all recipients of transactions from the first 3 months for all account_id's will be automatically marked as familiar and won't count as a new recipient (newRec) in the future.""", unsafe_allow_html=True)
 
       min_famMonths_value = 0
-      max_famMonths_value = 12
+      max_famMonths_value = 6
 
       if 'authorized_push_payments_clicked' not in st.session_state:
         st.session_state.authorized_push_payments_clicked = False
@@ -267,34 +239,21 @@ with tab3:
       """## Money Mules"""
 
       """### Heuristic"""
-      st.markdown("""<p style="text-align: justify;"> In Money Mule fraud we're looking for activity of customer that shows he's sort of intermediary of transactions, thus we've decided to look for
-                     pairs of transactions where one is incoming and second one is outgoing, which in the same time are of the same amount or similar. If a customer receives $200
-                     and within short time transfers this 200$ to other recipient we count this as 1 pair. The more pairs, the more suspicious behavior.""", unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">In Money Mule fraud, we're looking for activity of a customer that shows he's a sort of intermediary in transactions. Thus, we've decided to look for pairs of transactions where one is incoming and the second one is outgoing, which at the same time are of the same amount or similar. If a customer receives $200 and within a short time transfers this $200 to another recipient, we count this as 1 pair. The more pairs, the more suspicious the behavior.""", unsafe_allow_html=True)
 
       """### Variables"""
-      st.markdown("""<p style="text-align: justify;"> In this heuristic we use 2 variables sameInOut_count and sameInOut_sum which are count and sum of pairs of incoming and outgoing transactions of one account_id within given scope of time and amount difference.""", unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">In this heuristic, we use 2 variables: sameInOut_count and sameInOut_sum, which represent the count and sum of pairs of incoming and outgoing transactions for one account_id within a given scope of time and amount difference.""", unsafe_allow_html=True)
 
 
       """### Hyperparameters"""
-      st.markdown("""<p style="text-align: justify;"> Well, similar amount or short time of transfer is not too precise, isn't it? That's why you can adjust those two parameters in sliders below. Let's take a closer
-                     look at them.""", unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">Well, a similar amount or a short time of transfer is not too precise, is it? That's why you can adjust those two parameters in sliders below. Let's take a closer look at them.""", unsafe_allow_html=True)
                      
-      st.markdown("""<p style="text-align: justify;"> Time window value is just a window in which customer needs to receive and then transfer money out to consider it as a hit. If a window value is 5, that means
-                     e.g. sameInOut will consider two transactions as a hit if one was incoming, second one was outgoing and both operations were made in scope of 5 days. Be aware that making window value shorter
-                     you're limiting range of hits, what may end up with no hits at all. In contrary, selecting to wide window value can return hits for every customer. It's recommended to selec window value from 1 up to 5 days.""",unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">The time window value is just a window in which the customer needs to receive and then transfer money out to consider it as a hit. If a window value is 5, that means, for example, sameInOut will consider two transactions as a hit if one was incoming, the second one was outgoing, and both operations were made within a scope of 5 days. Be aware that making the window value shorter limits the range of hits, which may end up with no hits at all. In contrast, selecting too wide a window value can return hits for every customer. It's recommended to select a window value from 1 up to 5 days.""",unsafe_allow_html=True)
 
-      st.markdown("""<p style="text-align: justify;"> Amount window value is responsible for how incoming and outgoing transactions should be similar to be considered as a hit. If an amount window value is $100 that means $900 incoming transaction and
-                     $970 outgoing transaction will be considered as a hit, of course if both operations were made in scope given by Time window value.
-                     """, unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">The amount window value is responsible for how incoming and outgoing transactions should be similar to be considered as a hit. If an amount window value is $100, that means a $900 incoming transaction and a $970 outgoing transaction will be considered as a hit, of course, if both operations were made within the scope given by the time window value.""", unsafe_allow_html=True)
 
       """### Note"""
-      st.markdown("""<p style="text-align: justify;"> Be aware that Money Mule fraud is a bit different from others. Other heuristics assume that bank's client is a victim of a fraud
-                     and is not a fraudster himself. Here owner of the account is used as with or without his awareness of being a part of a fraud. 
-                     From legal perspective in both cases owner of the account is guilty. From fraud detection perspective we need to change our way of thinking.
-                     If the customer can actively participate in the fraud, that means he can control flow of the funds and make bank not aware of fraudulent activity.
-                     That's why here is recommended to not rely just on the anomaly detection. Customer could simply set up a new account for fraudulent activity which is 
-                     transfering money to legal recipients, by which makes source harder to track and money laundered. If so we won't be able to see an anomaly 
-                     because from the start bank's cusotmer had high sameInOut value. Here we need to track high values of sameInOut variable firstly.""", unsafe_allow_html=True)
+      st.markdown("""<p style="text-align: justify;">Be aware that Money Mule fraud is a bit different from others. Other heuristics assume that the bank's client is a victim of fraud and is not a fraudster himself. Here, the owner of the account is treated as whether or not he is aware of being a part of a fraud. From a legal perspective, in both cases, the owner of the account is considered guilty. From a fraud detection perspective, we need to change our way of thinking. If the customer can actively participate in the fraud, that means he can control the flow of funds and make the bank unaware of fraudulent activity. That's why it is recommended here not to rely just on anomaly detection. The customer could simply set up a new account for fraudulent activity, transferring money to legal recipients, making the source harder to track and the money laundered. If so, we won't be able to see an anomaly because from the start, the bank's customer had a high sameInOut value. Here, we need to track high values of the sameInOut variable first.""", unsafe_allow_html=True)
 
       if 'money_mule_clicked' not in st.session_state:
         st.session_state.money_mule_clicked = False
