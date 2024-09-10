@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 from sklearn import preprocessing
 from datetime import datetime
+np.float_ = np.float64
 from prophet import Prophet
 # from fbprophet import Prophet
 from datetime import datetime
