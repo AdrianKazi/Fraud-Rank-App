@@ -357,8 +357,4 @@ with tab4:
                 "https://github.com/Patryk404", 
                 "pkurek77@gmail.com")
   st.divider()
-  author_section("Aga Michalik", 
-                "UX/UI design, business analysis.",
-                "https://www.linkedin.com/",
-                "https://github.com", 
-                "michalika85@gmail.com")
+  
