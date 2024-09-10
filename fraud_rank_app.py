@@ -14,7 +14,8 @@ from sklearn.preprocessing import MinMaxScaler
 from data_transformations import encode_month_id, decode_month_id
 from prioritization import heuristic_hit_across_all_months, anomalyRanker, anomaly_plot, prioritization_df, history_plot, Variable_size_prioritization, anomaly_df_s_sum, anomaly_df_d_sum, plot
 from heuristics import ATM, APP, SameInOut, date_range, windows, MM
-
+[theme]
+base = "dark"
 st.set_page_config(layout="wide")
 
 def center_data_frame(df):
