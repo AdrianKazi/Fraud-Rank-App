@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+np.float_ = np.float64
 from sklearn import preprocessing
 from datetime import datetime
 from prophet import Prophet
